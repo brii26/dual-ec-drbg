@@ -1,0 +1,4 @@
+drbg,throughput_kib_s,speedup_vs_dualec
+Dual_EC_DRBG (P-256),10.7,1.0
+HMAC-DRBG (SHA-256),19576.7,1827.2
+CTR-DRBG (AES-256),2831.1,264.2
