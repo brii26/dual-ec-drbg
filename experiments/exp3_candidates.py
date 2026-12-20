@@ -1,10 +1,4 @@
-"""Experiment 3: how much output the attacker needs to pin down the state.
-
-Using only the first block, every high-bit guess that lifts to a curve point
-yields a distinct candidate state. Revealing successive bits of the next block
-filters these candidates. We count survivors as a function of revealed bits,
-showing a single block plus a few bits uniquely determines the state.
-"""
+"""Experiment 3: how much output is needed to pin down the state."""
 import csv
 import os
 from common import DATA

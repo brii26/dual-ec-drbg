@@ -1,9 +1,4 @@
-"""Dual_EC_DRBG generator (educational, SP 800-90A style).
-
-State update uses P; output is derived from Q with the top `trunc` bits of the
-x-coordinate discarded, matching the design analysed by Shumow-Ferguson (2007)
-and Checkoway et al. (CCS 2016).
-"""
+"""Dual_EC_DRBG generator (educational, SP 800-90A style)."""
 from __future__ import annotations
 from .ec import Curve, Point
 
@@ -20,13 +15,13 @@ class DualEC:
         self.outlen = FIELD_BITS - trunc
 
     def _step(self):
-        A = self.s * self.P          # A = s.P ; its x becomes the new state
+        A = self.s * self.P
         self.s = A.x % self.curve.p
-        R = self.s * self.Q          # output point
+        R = self.s * self.Q
         return R.x % self.curve.p
 
     def next_block(self) -> int:
-        """Return one output block: the low `outlen` bits of x(s.Q)."""
+        """One output block: the low `outlen` bits of x([s]Q)."""
         r = self._step()
         return r & ((1 << self.outlen) - 1)
 

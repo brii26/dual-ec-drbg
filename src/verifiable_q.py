@@ -1,10 +1,4 @@
-"""Verifiable 'nothing-up-my-sleeve' derivation of the second point Q.
-
-Q is derived deterministically from a public seed by try-and-increment
-hash-to-curve. Because Q is the image of a hash, no party knows a scalar d
-with Q = d.P without first solving the ECDLP, so the trapdoor of attack.py
-cannot exist. This is the core mitigation evaluated in the paper.
-"""
+"""Verifiable 'nothing-up-my-sleeve' derivation of Q by hash-to-curve (mitigation)."""
 from __future__ import annotations
 import hashlib
 from .ec import Curve, Point

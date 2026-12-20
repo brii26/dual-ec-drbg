@@ -1,8 +1,4 @@
-"""SP 800-90A alternatives used as throughput baselines: HMAC-DRBG and CTR-DRBG.
-
-These have no algebraic trapdoor structure; they are included only to compare
-generation cost against Dual_EC and to motivate the recommendation.
-"""
+"""SP 800-90A throughput baselines: HMAC-DRBG and CTR-DRBG."""
 from __future__ import annotations
 import hmac
 import hashlib
@@ -35,7 +31,7 @@ class HmacDRBG:
 
 
 class CtrDRBG:
-    """AES-256 CTR_DRBG (simplified, no derivation function)."""
+    """AES-256 CTR_DRBG (simplified)."""
     def __init__(self, seed: bytes):
         material = (seed + b"\x00" * 48)[:48]
         self.key = material[:32]

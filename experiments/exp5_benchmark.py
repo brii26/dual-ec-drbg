@@ -1,7 +1,4 @@
-"""Experiment 5: generation throughput of Dual_EC_DRBG versus the SP 800-90A
-alternatives HMAC-DRBG and CTR-DRBG. Dual_EC is both slow and trapdoorable;
-this quantifies the performance half of that argument.
-"""
+"""Experiment 5: generation throughput, Dual_EC vs HMAC-DRBG and CTR-DRBG."""
 import time
 import csv
 import os

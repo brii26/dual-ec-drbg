@@ -1,10 +1,4 @@
-"""Small-curve ECDLP cost measurement.
-
-Without the trapdoor, recovering d from (P, Q = d.P) is exactly the elliptic
-curve discrete logarithm problem. We solve it on small curves with baby-step
-giant-step to measure how the work scales (~ sqrt(n)) and extrapolate to the
-256-bit setting, showing the mitigation reduces to an infeasible problem.
-"""
+"""Small-curve ECDLP cost measurement via baby-step giant-step (~sqrt(n))."""
 from __future__ import annotations
 import math
 from .ec import Curve, Point

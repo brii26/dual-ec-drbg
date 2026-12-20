@@ -1,9 +1,4 @@
-"""Experiment 2: attacker work as a function of the number of truncated bits.
-
-For each truncation width we recover the state from several independent seeds
-and record the number of candidate high-bit values tested and the wall-clock
-time. The expected work is 2^(trunc-1) candidates; we confirm it empirically.
-"""
+"""Experiment 2: attacker work versus the number of truncated bits."""
 import time
 import csv
 import os

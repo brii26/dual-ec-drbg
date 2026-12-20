@@ -1,9 +1,4 @@
-"""Trapdoor state-recovery against a Dual_EC_DRBG whose Q = d.P is known.
-
-Given observed output blocks, enumerate the discarded high bits, lift each
-candidate x-coordinate to a curve point, map it back through the trapdoor d^-1
-to the state point, and confirm the recovered state against the next block.
-"""
+"""Trapdoor state-recovery against a Dual_EC_DRBG whose Q = [d]P is known."""
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
@@ -20,11 +15,7 @@ class RecoveryResult:
 
 def recover_state(curve: Curve, Q_discrete_log_d: int, Q: Point,
                   block_i: int, block_next: int, trunc: int) -> RecoveryResult:
-    """Recover the internal state that produced `block_next`.
-
-    `block_i` and `block_next` are consecutive output blocks (low outlen bits).
-    `Q_discrete_log_d` is the trapdoor d with Q = d.P.
-    """
+    """Recover the state producing `block_next` from two consecutive blocks."""
     outlen = 256 - trunc
     d_inv = inv_mod(Q_discrete_log_d, curve.n)
     mask = (1 << outlen) - 1

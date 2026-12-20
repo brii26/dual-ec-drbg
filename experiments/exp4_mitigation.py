@@ -1,11 +1,4 @@
-"""Experiment 4: the mitigation.
-
-(a) Derive Q by verifiable hash-to-curve so that no scalar d with Q = d.P is
-    known to anyone; the attack of exp1 then has no trapdoor to use.
-(b) Quantify the only remaining route -- solving the ECDLP for d -- on small
-    prime-order curves with baby-step giant-step, fit the sqrt(n) scaling, and
-    extrapolate to the 256-bit group.
-"""
+"""Experiment 4: the mitigation (verifiable Q) and residual ECDLP cost."""
 import csv
 import os
 import math

@@ -1,11 +1,7 @@
-"""Minimal short-Weierstrass elliptic-curve arithmetic over a prime field.
-
-Pure-Python affine coordinates. Correctness-oriented; used both for NIST P-256
-and for small toy curves in the ECDLP-cost experiment.
-"""
+"""Short-Weierstrass elliptic-curve arithmetic over a prime field (pure Python)."""
 from __future__ import annotations
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import Optional
 
 
 def inv_mod(a: int, m: int) -> int:
@@ -21,7 +17,6 @@ def sqrt_mod(a: int, p: int) -> Optional[int]:
         return None
     if p % 4 == 3:
         return pow(a, (p + 1) // 4, p)
-    # Tonelli-Shanks for p % 4 == 1
     q, s = p - 1, 0
     while q % 2 == 0:
         q //= 2
@@ -54,7 +49,7 @@ class Curve:
         return (pt.y * pt.y - (pt.x ** 3 + self.a * pt.x + self.b)) % self.p == 0
 
     def lift_x(self, x: int, odd: Optional[int] = None) -> Optional["Point"]:
-        """Recover a point from its x-coordinate. `odd` selects the y parity."""
+        """Recover a point from its x-coordinate; `odd` selects the y parity."""
         rhs = (x * x % self.p * x + self.a * x + self.b) % self.p
         y = sqrt_mod(rhs, self.p)
         if y is None:
@@ -116,10 +111,9 @@ def _jac_mul(P: "Point", k: int) -> "Point":
     """Left-to-right double-and-add in Jacobian coordinates (one inversion)."""
     c = P.curve
     p, a = c.p, c.a
-    X1, Y1, Z1 = 0, 1, 0  # identity
-    bx, by = P.x, P.y     # affine base, Z=1
+    X1, Y1, Z1 = 0, 1, 0
+    bx, by = P.x, P.y
     for bit in bin(k)[2:]:
-        # double (X1:Y1:Z1)
         if Z1 == 0:
             pass
         else:
@@ -132,7 +126,6 @@ def _jac_mul(P: "Point", k: int) -> "Point":
             Z3 = 2 * Y1 * Z1 % p
             X1, Y1, Z1 = X3, Y3, Z3
         if bit == "1":
-            # mixed add with affine (bx,by,1)
             if Z1 == 0:
                 X1, Y1, Z1 = bx, by, 1
             else:
@@ -143,7 +136,6 @@ def _jac_mul(P: "Point", k: int) -> "Point":
                 r = (S2 - Y1) % p
                 if H == 0:
                     if r == 0:
-                        # equal -> double next round via restart
                         YY = Y1 * Y1 % p
                         S = 4 * X1 * YY % p
                         Z2 = Z1 * Z1 % p

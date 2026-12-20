@@ -33,7 +33,7 @@ src/            core library
   toy_ecdlp.py    small prime-order curves + baby-step giant-step
 experiments/    exp1..exp5 + make_figures.py
 results/        data/ (CSV), figures/ (PDF+PNG), screenshots/ (console PNGs)
-paper/          IEEE LaTeX source (main.tex, refs.bib) and compiled main.pdf
+Makalah_Dual_EC_DRBG_Brian_Ricardo_Tamin.pdf   compiled IEEE paper
 ```
 
 ## Reproduce
@@ -51,28 +51,24 @@ python exp5_benchmark.py     # DRBG throughput
 python make_figures.py       # build figures from the CSVs
 ```
 
-Build the paper:
-
-```bash
-cd paper
-latexmk -pdf main.tex        # or: pdflatex main && bibtex main && pdflatex main x2
-```
+The compiled IEEE paper (`Makalah_Dual_EC_DRBG_Brian_Ricardo_Tamin.pdf`) ships
+at the repository root.
 
 ## The attack in one equation
 
 With `Q = [d]P` the output point factors as
 `R_i = [s_i]Q = [d]([s_i]P) = [d]A_i`, so a holder of `d` computes
 `A_i = [d^-1]R_i` and reads the next state `s_{i+1} = x(A_i)` directly from one
-(partially truncated) output block. Remove the known `d` — by deriving `Q` from
-a public hash — and this shortcut disappears, leaving only the `√n`-hard ECDLP.
+(partially truncated) output block. Remove the known `d` - by deriving `Q` from
+a public hash - and this shortcut disappears, leaving only the `√n`-hard ECDLP.
 
 ## References
 
 Shumow & Ferguson (CRYPTO 2007 rump); Brown & Gjøsteen (CRYPTO 2007);
 Bernstein, Lange & Niederhagen, *Dual EC: A Standardized Back Door* (2016);
 Checkoway et al., *A Systematic Analysis of the Juniper Dual EC Incident*
-(CCS 2016); NIST SP 800-90A Rev. 1. Full list in `paper/refs.bib`.
+(CCS 2016); NIST SP 800-90A Rev. 1. Full list in the paper's references.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).

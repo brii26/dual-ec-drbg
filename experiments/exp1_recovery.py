@@ -1,9 +1,4 @@
-"""Experiment 1: end-to-end internal-state recovery and output prediction.
-
-A Dual_EC_DRBG instance is built with a trapdoored Q = d.P (d chosen here, in a
-sandbox). From two consecutive observed output blocks the trapdoor holder
-recovers the internal state and then predicts all subsequent output.
-"""
+"""Experiment 1: end-to-end state recovery and output prediction."""
 import time
 import csv
 import os
